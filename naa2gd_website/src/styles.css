@@ -1,0 +1,97 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --font-display: "Syne", sans-serif;
+  --font-sans: "Inter", sans-serif;
+}
+
+@font-face {
+  font-family: "Syne";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/syne/v22/8vIS7w4qzmVxsWxjBZRjr0FKM_04uQ.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/inter/v19/UcCO3FwrK3iLTeHuS_nVMrMxCp50ojIa1ZL7.woff2") format("woff2");
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.14 0.01 60);
+  --foreground: oklch(0.97 0.01 80);
+  --card: oklch(0.18 0.01 60);
+  --card-foreground: oklch(0.97 0.01 80);
+  --primary: oklch(0.82 0.16 75);
+  --primary-foreground: oklch(0.15 0.01 60);
+  --secondary: oklch(0.22 0.01 60);
+  --secondary-foreground: oklch(0.97 0.01 80);
+  --muted: oklch(0.22 0.01 60);
+  --muted-foreground: oklch(0.68 0.02 70);
+  --accent: oklch(0.82 0.16 75);
+  --accent-foreground: oklch(0.15 0.01 60);
+  --border: oklch(0.28 0.01 60);
+  --input: oklch(0.28 0.01 60);
+  --ring: oklch(0.82 0.16 75);
+
+  --gold: oklch(0.82 0.16 75);
+  --gold-glow: oklch(0.88 0.14 85);
+  --gradient-hero: radial-gradient(ellipse at top, oklch(0.25 0.05 75 / 0.4), transparent 60%), linear-gradient(180deg, oklch(0.14 0.01 60), oklch(0.10 0.01 60));
+  --gradient-gold: linear-gradient(135deg, var(--gold), var(--gold-glow));
+  --shadow-gold: 0 20px 60px -20px oklch(0.82 0.16 75 / 0.35);
+  --shadow-deep: 0 30px 80px -30px oklch(0 0 0 / 0.6);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+}
+
+@utility text-gradient-gold {
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility bg-hero {
+  background: var(--gradient-hero);
+}
+@utility shadow-gold {
+  box-shadow: var(--shadow-gold);
+}
+@utility shadow-deep {
+  box-shadow: var(--shadow-deep);
+}
